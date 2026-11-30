@@ -13,7 +13,7 @@ A small web app where a diabetes patient records up to 4 blood glucose readings 
 ## Installation
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/PaneerSelvam-Eduspot/sweety-glucose-tracker
 cd sweety
 
 cd server && npm install
