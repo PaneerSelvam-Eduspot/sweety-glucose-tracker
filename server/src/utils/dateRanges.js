@@ -20,4 +20,25 @@ function isValidDateString(str) {
     );
 }
 
-module.exports = { todayString, isValidDateString };
+function daysInMonth(year, month) {
+  return new Date(Date.UTC(year, month, 0)).getUTCDate();
+}
+
+function getReportRanges(dateStr) {
+  const [y, m] = dateStr.split('-').map(Number);
+
+  const prevYear = m === 1 ? y - 1 : y;
+  const prevMonth = m === 1 ? 12 : m - 1;
+  const prefix = `${prevYear}-${pad(prevMonth)}`;
+
+  return {
+    daily: { from: dateStr, to: dateStr },
+    monthToDate: { from: `${y}-${pad(m)}-01`, to: dateStr },
+    previousMonth: {
+      from: `${prefix}-01`,
+      to: `${prefix}-${pad(daysInMonth(prevYear, prevMonth))}`,
+    },
+  };
+}
+
+module.exports = { todayString, isValidDateString, getReportRanges };
