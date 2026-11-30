@@ -5,7 +5,7 @@ function requireAuth(req, res, next) {
     const [scheme, token] = header.split(' ');
 
     if (scheme !== 'Bearer' || !token) {
-        return res.status(401).json({ messge: 'Please log in to continue.' });
+        return res.status(401).json({ message: 'Please log in to continue.' });
     }
 
     try {
